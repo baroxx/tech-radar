@@ -15,7 +15,10 @@
 
 <body>
 
-<svg id="radar"></svg>
+<p class="radar-scroll-hint">Scroll horizontally to explore the full radar.</p>
+<div class="radar-container" role="region" aria-label="Know-how radar, scroll horizontally to explore" tabindex="0">
+<svg id="radar" viewBox="0 0 1450 1000"></svg>
+</div>
 
 <script>
 fetch('./config.json').then(function(response) {
