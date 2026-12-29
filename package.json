@@ -7,7 +7,7 @@
   "license": "MIT",
   "private": true,
   "directories": {
-    "doc": "docs"
+    "doc": "baroxxtech"
   },
   "devDependencies": {
     "browser-sync": "^3.0.2",
@@ -16,9 +16,9 @@
     "socket.io": "^4.7.2"
   },
   "scripts": {
-    "start": "browser-sync docs -w",
+    "start": "browser-sync baroxxtech -w",
     "lint": "npm run lint:js && npm run lint:html",
-    "lint:js": "eslint docs/*.js docs/demo/*.js",
-    "lint:html": "eslint docs/*.html docs/demo/*.html"
+    "lint:js": "eslint baroxxtech/*.js baroxxtech/demo/*.js",
+    "lint:html": "eslint baroxxtech/*.html baroxxtech/demo/*.html"
   }
 }

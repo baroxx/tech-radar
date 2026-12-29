@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<meta name="description" content="Explore the technologies, tools and areas of expertise in the BaroxxTech Know-how Radar.">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BaroxxTech Know-how Radar</title>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="radar.js"></script>
+
+<link rel="stylesheet" href="radar.css">
+</head>
+
+<body>
+
+<svg id="radar"></svg>
+
+<script>
+fetch('./config.json').then(function(response) {
+  return response.json();
+}).then(function(data) {
+  radar_visualization({
+    repo_url: "https://github.com/baroxxtech/tech-radar",
+    title: "BaroxxTech Know-how Radar",
+    date: data.date,
+    quadrants: [
+      { name: "AI / Developer Tools" },
+      { name: "Software and Game Development" },
+      { name: "Cloud / Infrastructure / DevOps" },
+      { name: "Kubernetes / Containers" },
+    ],
+    rings: [
+      { name: "EXPERIENCED", color: "#5ba300" },
+      { name: "PRACTICED", color: "#009eb0" },
+      { name: "FAMILIAR", color: "#c7ba00" },
+      { name: "EXPLORING", color: "#e09b96" }
+    ],
+    entries: data.entries
+  });
+}).catch(function(err) {
+  console.log('Error loading config.json', err);
+});
+</script>
+
+<table>
+<tr>
+<td>
+
+<h3>What is the Know-how Radar?</h3>
+
+<p>
+My Know-how Radar gives you an overview of the technologies and tools relevant to my freelance work. The quadrants group them by area, while the rings show my level of experience with each technology:
+</p>
+
+
+<h3>How can you use it?</h3>
+
+<p>
+Explore the radar to get a first impression of my experience. Hover over an entry or its marker to highlight it. The rings describe my experience, not a recommendation or how recently I have used a technology.
+</p>
+
+</td><td>
+
+<ul>
+<li><strong>EXPERIENCED</strong> &mdash; I have extensive practical experience and feel confident using the technology.</li>
+<li><strong>PRACTICED</strong> &mdash; I have used the technology in practice and am familiar with its key concepts.</li>
+<li><strong>FAMILIAR</strong> &mdash; I know the basics but have limited practical experience.</li>
+<li><strong>EXPLORING</strong> &mdash; I am currently learning about the technology and gaining initial experience.</li>
+</ul>
+
+</td></tr>
+</table>
+
+</body>
+</html>
